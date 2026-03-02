@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+    <!-- Hum wahi style.css file use kar rahe hain -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Chart.js library (Graphs ke liye) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- YEH NAYI SCRIPT ADD KAREIN (Face Detection ke liye) -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body class="dashboard-body"> <!-- class="dashboard-body" add karein -->
+
+    <div class="dashboard-wrapper">
+        
+        <!-- ==== 1. SIDEBAR (NAVIGATION) ==== -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <a href="index.html" style="text-decoration: none; color: #3498db;">
+                    🧠 <span>ZenBot</span>
+                </a>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active"><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="mood-history.html">Mood History</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+            <div class="sidebar-logout">
+                <a href="login.html" id="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <!-- ==== 2. MAIN CONTENT (MOOD + CHAT) ==== -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2 id="welcome-message">Welcome back, User!</h2>
+                <p>How are you feeling today?</p>
+            </header>
+
+            <section class="face-detection-section" style="text-align: center; margin-bottom: 20px;">
+                <h3>AI Mood Scanner</h3>
+                <div style="position: relative; display: inline-block;">
+                    <video id="webcam-video" width="320" height="240" autoplay muted style="border-radius: 10px; background-color: #eee;"></video>
+                    <canvas id="webcam-canvas" style="position: absolute; top: 0; left: 0;"></canvas>
+                </div>
+                <div style="margin-top: 10px;">
+                    <button id="start-camera-btn" class="mood-btn" style="width: auto; padding: 10px 20px;">Start Camera & Scan Mood</button>
+                    <p id="detected-mood-status" style="margin-top: 5px; font-weight: bold; color: #555;">Status: Waiting to start...</p>
+                </div>
+            </section>
+
+ 
+                <div class="mood-icons">
+                    <button class="mood-btn" data-mood="Happy">😊</button>
+                    <button class="mood-btn" data-mood="Sad">😢</button>
+                    <button class="mood-btn" data-mood="Stressed">😫</button>
+                    <button class="mood-btn" data-mood="Anxious">😟</button>
+                    <button class="mood-btn" data-mood="Neutral">😐</button>
+                </div>
+            </section>
+            
+            <!-- Chatbot Section (Waisa hi hai) -->
+            <section class="chatbot">
+                <h3>Chat with ZenBot</h3>
+                <div class="chat-window">
+                    <div class="chat-message bot">
+                        Hi! I'm ZenBot. How can I help you today?
+                    </div>
+                    <!-- Messages yahan add honge -->
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type your message...">
+                    <button id="send-btn">Send</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==== 3. STATS PANEL (CHARTS) ==== -->
+        <aside class="stats-panel">
+            <h3>Your Week at a Glance</h3>
+            <div class="chart-container">
+                <canvas id="moodChart"></canvas>
+            </div>
+            <div class="stat-card">
+                <h4>Dominant Mood</h4>
+                <p id="dominant-mood-text">---</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- YEH NAYI SCRIPT ADD KAREIN (app.js se pehle) -->
+    <script src="face-mood.js"></script>
+    
+    <!-- Aapki purani script -->
+    <script src="app.js"></script>
+</body>
+</html>

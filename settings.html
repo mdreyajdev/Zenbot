@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                🧠 <span>ZenBot</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="mood-history.html">Mood History</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li class="active"><a href="settings.html">Settings</a></li> </ul>
+            <div class="sidebar-logout">
+                <a href="login.html" id="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Account Settings</h2>
+                <p>Manage your account details.</p>
+            </header>
+            
+            <section class="settings-form-container">
+                <h3>Change Password</h3>
+                <form id="change-password-form">
+                    <div class="input-group">
+                        <label for="old-password">Old Password</label>
+                        <input type="password" id="old-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirm-new-password">Confirm New Password</label>
+                        <input type="password" id="confirm-new-password" required>
+                    </div>
+                    
+                    <p id="settings-message" class="settings-message"></p>
+                    
+                    <button type="submit" class="btn-login">Update Password</button>
+                </form>
+            </section>
+        </main>
+
+        <aside class="stats-panel">
+            <h3>Security Tip</h3>
+            <div class="stat-card">
+                <h4>Strong Passwords</h4>
+                <p>Use a mix of letters, numbers, and symbols for a strong password.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

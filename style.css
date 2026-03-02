@@ -1,0 +1,943 @@
+/* --- Basic Setup & Fonts --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* Homepage background */
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* --- 1. LOGIN/REGISTER PAGE STYLES --- */
+
+/* Yeh body style sirf login/register page par apply hoga (homepage par nahi) */
+body.auth-page {
+    background: linear-gradient(120deg, #f0f4f8, #d9e2ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.login-box {
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.logo-placeholder {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.login-box h2 {
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.login-box p {
+    color: #777;
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #3498db; 
+}
+
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3498db;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #2980b9;
+}
+
+.register-link {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #777;
+}
+
+.register-link a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- Login/Register Error Message Styling --- */
+.error-message {
+    color: #e74c3c; /* Red color */
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    display: none; 
+    margin-bottom: 1rem;
+    margin-top: -0.5rem; 
+}
+
+.login-box p.error-message {
+    color: #e74c3c; 
+    margin-bottom: 1rem; 
+}
+
+/* --- 2. MAIN DASHBOARD STYLES --- */
+
+/* Yeh body style sirf dashboard pages par apply hoga */
+body.dashboard-body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f4f8; /* Light background for the whole app */
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-wrapper {
+    display: grid;
+    grid-template-columns: 240px 1fr 350px;
+    grid-template-areas: "sidebar main stats";
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    grid-area: sidebar;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    border-right: 1px solid #e0e0e0;
+}
+
+.sidebar-logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+}
+.sidebar-logo a {
+    text-decoration: none;
+    color: #3498db;
+}
+.sidebar-logo span {
+    margin-left: 0.5rem;
+}
+
+.sidebar-menu {
+    list-style: none;
+    flex-grow: 1; 
+}
+
+.sidebar-menu li {
+    margin-bottom: 1.5rem;
+}
+
+.sidebar-menu a {
+    text-decoration: none;
+    color: #777;
+    font-weight: 400;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.sidebar-menu li.active a,
+.sidebar-menu a:hover {
+    color: #3498db; 
+    font-weight: 600;
+}
+
+.sidebar-logout a {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    grid-area: main;
+    padding: 2rem 3rem;
+    overflow-y: auto; 
+    background-color: #f0f4f8;
+}
+
+.main-header h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.25rem;
+}
+
+.main-header p {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 2rem;
+}
+
+/* Mood Logger */
+.mood-logger {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.mood-logger h3, .chatbot h3, .stats-panel h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.mood-icons {
+    display: flex;
+    justify-content: space-around;
+}
+
+.mood-btn {
+    font-size: 2.5rem;
+    border: 2px solid transparent;
+    background: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    transition: transform 0.2s ease, background-color 0.2s;
+}
+
+.mood-btn:hover {
+    transform: scale(1.2);
+    background-color: #f0f4f8;
+}
+
+.mood-btn.selected {
+    transform: scale(1.2);
+    background-color: #e0f7fa;
+    border: 2px solid #3498db;
+    box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+}
+
+/* Chatbot */
+.chatbot {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.chat-window {
+    height: 300px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-message {
+    padding: 10px 15px;
+    border-radius: 18px;
+    margin-bottom: 0.5rem;
+    max-width: 70%;
+    line-height: 1.5;
+}
+
+.chat-message.bot {
+    background-color: #e0e0e0;
+    color: #333;
+    align-self: flex-start;
+}
+
+.chat-message.user {
+    background-color: #3498db;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto; 
+}
+
+.chat-message.typing {
+    color: #777;
+    font-style: italic;
+}
+
+.chat-input-area {
+    display: flex;
+}
+
+#chat-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+#send-btn {
+    padding: 0 1.5rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #3498db;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Stats Panel */
+.stats-panel {
+    grid-area: stats;
+    background: #ffffff;
+    padding: 2rem;
+    border-left: 1px solid #e0e0e0;
+    overflow-y: auto;
+}
+
+.chart-container {
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+}
+.stat-card h4 {
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+.stat-card p {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* --- 3. RESOURCES PAGE STYLES --- */
+.resource-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.resource-card-placeholder {
+    color: #777;
+    font-size: 1.1rem;
+}
+
+.resource-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    padding: 1.5rem;
+    gap: 1.5rem;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.resource-icon {
+    font-size: 2rem;
+    background-color: #f0f4f8;
+    padding: 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.resource-content h4 {
+    margin: 0 0 0.5rem 0;
+    color: #333;
+    font-weight: 600;
+}
+
+.resource-content p {
+    margin: 0 0 1rem 0;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.resource-content a {
+    text-decoration: none;
+    color: #3498db;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --- 4. GOALS PAGE STYLES --- */
+.add-goal-form {
+    display: flex;
+    margin-bottom: 2rem;
+    gap: 0.5rem;
+}
+
+#goal-input {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+}
+#goal-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+#add-goal-btn {
+    padding: 0 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #3498db;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#add-goal-btn:hover {
+    background-color: #2980b9;
+}
+
+.goal-item-placeholder {
+    color: #777;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.goal-item {
+    background: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goal-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.goal-item p {
+    margin: 0;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.delete-goal-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #e74c3c;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.delete-goal-btn:hover {
+    background-color: #c0392b;
+}
+
+/* --- 5. MOOD HISTORY PAGE STYLES --- */
+.history-item-placeholder {
+    color: #777;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.history-item {
+    background: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+.history-icon {
+    font-size: 2.5rem;
+    background-color: #f0f4f8;
+    padding: 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.history-details h4 {
+    margin: 0 0 0.25rem 0;
+    color: #333;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.history-details p {
+    margin: 0;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+/* --- 6. SETTINGS PAGE STYLES --- */
+.settings-form-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    max-width: 600px; 
+}
+
+.settings-form-container .input-group {
+    text-align: left; 
+}
+
+.settings-message {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    display: none; 
+}
+
+.settings-message.success {
+    background-color: #e0f7fa;
+    color: #007bff;
+}
+
+.settings-message.error {
+    background-color: #fbebee;
+    color: #e74c3c;
+}
+
+.settings-form-container .btn-login {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* --- 7. HOMEPAGE (index.html) STYLES --- */
+
+/* Basic body reset for homepage */
+body.homepage {
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background: #ffffff;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3498db;
+    text-decoration: none;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #3498db;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-secondary {
+    background: #f0f4f8;
+    color: #3498db;
+}
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+/* Hero Section */
+.hero {
+    background: #f0f4f8;
+    padding: 12rem 0 6rem 0; /* Navbar (fixed) ke liye padding */
+    min-height: 90vh;
+}
+
+.hero-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+.hero-btn {
+    font-size: 1.1rem;
+    padding: 15px 30px;
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+/* Section (General) */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 3rem;
+}
+
+/* Features Section */
+.features-section {
+    padding: 6rem 0;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: #555;
+}
+
+/* --- Dynamic Fade-in Animation --- */
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* About / CTA Section */
+.about-section {
+    background: #f0f4f8;
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.about-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-container p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem 0;
+    background: #2c3e50;
+    color: #f0f4f8;
+}
+
+/* --- 7. Face Scan Styles (NEW) --- */
+.face-scan-container {
+    text-align: center;
+    border: 1px dashed #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+.face-scan-subtitle {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: -0.5rem;
+    margin-bottom: 1rem;
+}
+.video-container {
+    position: relative;
+    width: 320px;
+    height: 240px;
+    margin: 0 auto 1rem auto;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+#webcam-video {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1); /* Mirror mode */
+}
+.face-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+#start-camera-btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #2ecc71; /* Green color */
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+#start-camera-btn:hover {
+    background-color: #27ae60;
+}
+#start-camera-btn:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+}
+#detected-mood-status {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    color: #555;
+    font-weight: 600;
+}
+.divider-text {
+    text-align: center;
+    color: #999;
+    margin: 1.5rem 0;
+    font-weight: 600;
+}
+
+/* --- 8. ADMIN PANEL STYLES (NEW) --- */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.admin-stat-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.admin-stat-card h4 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: #6c757d;
+    text-transform: uppercase;
+}
+
+.admin-stat-card p {
+    margin-bottom: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #3498db;
+}
+
+/* Admin Table */
+.admin-table-container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.admin-mood-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.admin-mood-table th,
+.admin-mood-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-mood-table th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+}
+
+.admin-mood-table tbody tr:hover {
+    background-color: #f0f4f8;
+}
+
+.admin-mood-table td {
+    color: #555;
+}

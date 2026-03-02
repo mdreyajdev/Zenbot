@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mood History</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-wrapper">
+        
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                🧠 <span>ZenBot</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="mood-history.html">Mood History</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li class="active"><a href="settings.html">Settings</a></li> </ul>
+            <div class="sidebar-logout">
+                <a href="login.html" id="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Your Mood History</h2>
+                <p>A complete log of your mood entries over time.</p>
+            </header>
+            
+            <section id="history-list-container">
+                <div class="history-item-placeholder">Loading your history...</div>
+            </section>
+        </main>
+
+        <aside class="stats-panel">
+            <h3>Did You Know?</h3>
+            <div class="stat-card">
+                <h4>Pattern Recognition</h4>
+                <p>Tracking your mood helps you recognize patterns and triggers.</p>
+            </div>
+        </aside>
+
+    </div>
+
+    <script src="mood-history.js"></script>
+    
+    <script>
+        document.getElementById('logout-btn')?.addEventListener('click', (event) => {
+            event.preventDefault(); 
+            localStorage.removeItem('userID');
+            localStorage.removeItem('username');
+            alert('You have been logged out.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

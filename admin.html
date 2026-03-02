@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - ZenBot</title>
+    
+    <!-- Humari main style.css file -->
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js (Admin pie chart ke liye) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body"> <!-- class="dashboard-body" zaroori hai -->
+
+    <div class="dashboard-wrapper">
+        
+        <!-- ==== 1. SIDEBAR (NAVIGATION) ==== -->
+        <nav class="sidebar">
+            <div class="sidebar-logo">
+                <a href="index.html" style="text-decoration: none; color: #3498db;">
+                    🧠 <span>ZenBot</span>
+                </a>
+            </div>
+            
+            <!-- admin.js is sidebar list ko dynamically update karega -->
+            <ul class="sidebar-menu" id="sidebar-menu-list">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="mood-history.html">Mood History</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li><a href="settings.html">Settings</a></li>
+                <!-- 'Admin Panel' link yahan dynamically add hoga -->
+            </ul>
+            
+            <div class="sidebar-logout">
+                <a href="login.html" id="logout-btn">Logout</a>
+            </div>
+        </nav>
+
+        <!-- ==== 2. MAIN CONTENT (Admin Stats) ==== -->
+        <main class="main-content">
+            <header class="main-header">
+                <h2>Admin Panel</h2>
+                <p>Welcome, Admin! Here is the site overview.</p>
+            </header>
+            
+            <!-- Admin Stat Cards -->
+            <section class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <h4>Total Users</h4>
+                    <p id="total-users">...</p>
+                </div>
+                <div class="admin-stat-card">
+                    <h4>Total Mood Logs</h4>
+                    <p id="total-logs">...</p>
+                </div>
+                <div class="admin-stat-card">
+                    <h4>Site Dominant Mood</h4>
+                    <p id="dominant-mood">...</p>
+                </div>
+            </section>
+            
+            <!-- Admin Recent Logs Table -->
+            <section class="admin-table-container">
+                <h3>All Recent Mood Logs (Last 100)</h3>
+                <table class="admin-mood-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Mood</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mood-logs-table-body">
+                        <!-- JS is table ko bharega -->
+                        <tr>
+                            <td colspan="3" style="text-align: center;">Loading data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <!-- ==== 3. STATS PANEL (Admin Chart) ==== -->
+        <aside class="stats-panel">
+            <h3>Site Mood Distribution</h3>
+            <div class="chart-container">
+                <!-- admin.js is canvas ko data se bharega -->
+                <canvas id="adminMoodChart"></canvas>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Admin Panel ka JS (admin.js) -->
+    <script src="admin.js"></script>
+</body>
+</html>

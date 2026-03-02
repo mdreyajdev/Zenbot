@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Chatbot - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page"> <!-- Bas yeh class add karni hai -->
+
+    <div class="login-container">
+        <div class="login-box">
+            
+            <div class="sidebar-logo">
+    <a href="index.html" style="text-decoration: none; color: #3498db;">
+        🧠 <span>ZenBot</span>
+    </a>
+</div>
+            <h2>Create Account</h2>
+            <p>Join us and start your journey</p>
+
+            <form id="register-form">
+                
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="input-group">
+    <label for="confirm-password">Confirm Password</label>
+    <input type="password" id="confirm-password" name="confirm-password" required>
+</div>
+
+<p id="register-error-msg" class="error-message"></p>
+<button type="submit" class="btn-login">Register</button>
+            </form>
+
+            <div class="register-link">
+                <p>Already have an account? <a href="login.html">Login Now</a></p>
+            </div>
+        </div>
+    </div>
+<script src="auth.js"></script>  
+</body>
+</html>
